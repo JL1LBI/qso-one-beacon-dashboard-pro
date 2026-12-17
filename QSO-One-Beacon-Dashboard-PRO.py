@@ -456,6 +456,10 @@ I18N = {
         "alert_prefix": "モニター在籍",
         "watch_prompt": "モニターするコールサインをカンマ区切りで入力してください\n(-WEB 等が付いた局も自動で一致します / 例: JL1LBI, JA1ABC)",
         "block_prompt": "個別ミュートするコールサインをカンマ区切りで入力してください\n(リスト上で右クリックでも切り替え可能 / 例: JA1XYZ)",
+        "settings_btn": "設定",
+        "wizard_welcome": "ようこそ QSO One Beacon Dashboard PRO へ。言語を選択してください",
+        "wizard_title": "初期設定",
+        "wizard_callsign_prompt": "管制官、はじめまして。あなたのコールサインを入力ください",
         "mycall_title": "自局コールサイン設定",
         "mycall_prompt": "あなたのコールサインを入力してください\n(左上に管制局エンブレムとして誇らしく表示されます / クリックで変更可)",
         "mycall_empty": "CALLSIGN",
@@ -557,6 +561,10 @@ I18N = {
         "alert_prefix": "MONITOR",
         "watch_prompt": "Callsigns to monitor (comma-separated, auto-matches -WEB)",
         "block_prompt": "Callsigns to mute individually (or right-click a callsign in list)",
+        "settings_btn": "Settings",
+        "wizard_welcome": "Welcome to QSO One Beacon Dashboard PRO. Please select your language.",
+        "wizard_title": "Initial Setup",
+        "wizard_callsign_prompt": "Hello, controller. Please enter your callsign.",
         "mycall_title": "Station Callsign",
         "mycall_prompt": "Enter your callsign\n(Displayed at top-left / clickable to edit anytime)",
         "mycall_empty": "CALLSIGN",
@@ -658,6 +666,10 @@ I18N = {
         "alert_prefix": "MONITEUR",
         "watch_prompt": "Indicatifs à surveiller (séparés par virgule)",
         "block_prompt": "Indicatifs à couper individuellement (ou clic droit dans la liste)",
+        "settings_btn": "Paramètres",
+        "wizard_welcome": "Bienvenue dans QSO One Beacon Dashboard PRO. Veuillez choisir votre langue.",
+        "wizard_title": "Configuration initiale",
+        "wizard_callsign_prompt": "Bonjour, contrôleur. Veuillez saisir votre indicatif.",
         "mycall_title": "Indicatif de la station",
         "mycall_prompt": "Entrez votre indicatif\n(Affiché en haut à gauche / modifiable)",
         "mycall_empty": "INDICATIF",
@@ -3317,7 +3329,7 @@ class TuiProPocApp:
         t_name = THEMES[self.theme_key]["name"].get(self.lang, self.theme_key)
         add_btn(f"{self._t('theme')}:{t_name}", "theme")
         add_btn(f"{self.font_px}px", "font")
-        add_btn(self.lang.upper(), "lang")
+        add_btn(self._t("settings_btn"), "lang")
 
         # 空きスペースの幅に応じて必ず PC時刻（＋可能な範囲でUTC/世界時刻）を表示する
         avail_clk_w = w - x - 10
@@ -4491,8 +4503,77 @@ class TuiProPocApp:
 
     # --- 自局コールサイン設定 ---
     def _prompt_initial_callsign(self) -> None:
-        self.callsign_prompted = True
-        self._edit_my_callsign()
+        # 初回起動ウィザード: ①言語選択（3言語同時表示）→ ②コールサイン入力
+        # 既存ユーザー（callsign_prompted=True / my_callsign設定済み）では呼ばれない。
+        if getattr(self, "_wizard_running", False):
+            return
+        self._wizard_running = True
+        try:
+            chosen = self._wizard_choose_language()
+            # 閉じるボタンで閉じられた場合は日本語をデフォルトとする
+            self.lang = chosen if chosen in I18N else "ja"
+            self.callsign_prompted = True
+            res = simpledialog.askstring(
+                self._t("wizard_title"),
+                self._t("wizard_callsign_prompt"),
+                initialvalue=self.my_callsign,
+                parent=self.root,
+            )
+            if res is not None:
+                self.my_callsign = res.strip().upper()
+            # 空入力・キャンセルでも既存挙動どおり prompted=True で保存し、毎回出さない
+            self._save_cfg()
+            self._redraw_all()
+            self._update_tray_menu()
+        finally:
+            self._wizard_running = False
+
+    def _wizard_choose_language(self) -> Optional[str]:
+        """言語選択ダイアログ。3言語を同時表示し、選んだ言語コードを返す。
+        閉じるボタンで閉じられた場合は None を返す（呼び出し側で日本語扱い）。"""
+        result: dict = {"lang": None}
+        dlg = tk.Toplevel(self.root)
+        dlg.title("QSO One Beacon Dashboard PRO")
+        dlg.resizable(False, False)
+        dlg.transient(self.root)
+        bg = self._c("panel_bg")
+        dlg.configure(bg=bg)
+
+        def pick(code: str) -> None:
+            result["lang"] = code
+            dlg.destroy()
+
+        for code in LANG_ORDER:
+            tk.Label(
+                dlg,
+                text=I18N[code]["wizard_welcome"],
+                bg=bg,
+                fg=self._c("txt"),
+                font=self.f_main,
+                padx=18,
+                pady=4,
+            ).pack(anchor="w")
+        btn_row = tk.Frame(dlg, bg=bg)
+        btn_row.pack(padx=18, pady=(10, 16))
+        for code, label in (("ja", "日本語"), ("en", "English"), ("fr", "Français")):
+            tk.Button(
+                btn_row,
+                text=label,
+                font=self.f_bold,
+                width=12,
+                command=lambda c=code: pick(c),
+            ).pack(side="left", padx=6)
+
+        dlg.protocol("WM_DELETE_WINDOW", dlg.destroy)
+        dlg.update_idletasks()
+        # 親ウィンドウの中央に配置
+        x = self.root.winfo_rootx() + max(0, (self.root.winfo_width() - dlg.winfo_width()) // 2)
+        y = self.root.winfo_rooty() + max(0, (self.root.winfo_height() - dlg.winfo_height()) // 2)
+        dlg.geometry(f"+{x}+{y}")
+        dlg.grab_set()
+        dlg.focus_set()
+        self.root.wait_window(dlg)
+        return result["lang"]
 
     def _edit_my_callsign(self) -> None:
         res = simpledialog.askstring(

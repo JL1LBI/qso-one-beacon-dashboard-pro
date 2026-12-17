@@ -39,9 +39,20 @@ pip install livekit sounddevice numpy requests websockets uiautomation pystray P
 python QSO-One-Beacon-Dashboard-PRO.py
 ```
 
+## 操作ガイド
+
+詳しい操作は [MANUAL.md](MANUAL.md)（日本語）をご覧ください。ここでは要点だけ紹介します。
+
+- ファンクションキー：F1 一括接続、F2 全切断、F3 全消音、F4 モニター局、F5 ミュート局、F6 枠数切替（6枠／3x2／12枠）、F7 文字拡大（Shift+F7で縮小、10〜36px・11段階）、F8 配色変更（20テーマ）、F9 最前面、F10 トレイ、F11 全画面、F12 高度な設定。Ctrl+R で右側パネルを表示／非表示します。
+- 枠（ペイン）の見方：外枠の色は停止（暗灰）／接続中（黄）／受信中（緑）／異常（赤）、発話中は橙と赤に点滅します。枠内には局数、発話中の局、ビットレートや遅延などの通信状態、在籍局リストが表示されます。ルーム名をクリックすると部屋を選べます。
+- 在籍局の操作：コールサインを左クリックでモニター局に登録／解除、右クリックでミュート局に登録／解除できます。「QRZ」「Google」からその局の情報を開けます。
+- 入室：「この部屋へ入室」で QSO One 本体のその部屋へ入り、入室中は二重再生を防ぐため自動で全消音します。XLXリフレクター表示時は「DASH BOARD WEB」でそのダッシュボードを開きます。
+- 右側パネル：WHERE THE ACTION IS（全ネットワークの活動状況）と LAST HEARD（直近15分の発話一覧）を表示します。
+- 下段ログ：左に直近の発話履歴、右に通信・操作ログを表示します。
+
 ## 更新確認について
 
-起動時と24時間ごとに、GitHubへ接続して新しいリリースがあるかどうかを確認します。新しいバージョンがある場合は、画面上部に帯を表示します。帯をクリックするとGitHubのリリースページが開きます。
+起動時と24時間ごとに、GitHubへ接続して新しいリリースがあるかどうかを確認します。新しいバージョンがある場合は、画面最下部に案内を表示します。クリックするとGitHubのリリースページが開きます。
 
 自動更新はしません。ダウンロードと入れ替えは、利用者ご自身の判断で行ってください。送信されるのはバージョン確認のための通常のHTTPSリクエストのみで、個人情報は送信しません。
 
@@ -90,9 +101,20 @@ pip install livekit sounddevice numpy requests websockets uiautomation pystray P
 python QSO-One-Beacon-Dashboard-PRO.py
 ```
 
+## Quick guide
+
+For full details, see [MANUAL.md](MANUAL.md) (Japanese). The essentials:
+
+- Function keys: F1 connect all, F2 disconnect all, F3 mute all, F4 monitor stations, F5 mute stations, F6 layout (6 / 3x2 / 12 panes), F7 larger text (Shift+F7 smaller, 10–36 px in 11 steps), F8 colour theme (20 themes), F9 always on top, F10 tray, F11 fullscreen, F12 advanced settings. Ctrl+R shows/hides the right panel.
+- Reading a pane: the frame colour shows stopped (dark grey) / connecting (yellow) / receiving (green) / error (red), flashing orange-red while someone is talking. Each pane shows station counts, who is talking, link statistics, and the roster. Click the room name to choose a room.
+- Roster actions: left-click a callsign to add/remove it as a monitor station; right-click to add/remove it as a mute station. "QRZ" and "Google" open information about that station.
+- Entering a room: "Enter this room" joins that room in QSO One itself, muting the Dashboard meanwhile to avoid double audio. With an XLX reflector shown, "DASH BOARD WEB" opens its web dashboard.
+- Right panel: WHERE THE ACTION IS (activity across all networks) and LAST HEARD (transmissions in the last 15 minutes).
+- Bottom logs: recent transmission history on the left, communication/operation log on the right.
+
 ## Update check
 
-At startup and every 24 hours, the app connects to GitHub to check whether a newer release is available. If there is one, a banner appears at the top of the window; clicking it opens the GitHub release page.
+At startup and every 24 hours, the app connects to GitHub to check whether a newer release is available. If there is one, a notice appears at the bottom of the window; clicking it opens the GitHub release page.
 
 There is no automatic update. Downloading and replacing the app is left to you. The check is a plain HTTPS request; no personal information is sent.
 
@@ -141,9 +163,20 @@ pip install livekit sounddevice numpy requests websockets uiautomation pystray P
 python QSO-One-Beacon-Dashboard-PRO.py
 ```
 
+## Guide rapide
+
+Pour le détail, voir [MANUAL.md](MANUAL.md) (en japonais). L'essentiel :
+
+- Touches de fonction : F1 tout connecter, F2 tout déconnecter, F3 tout couper, F4 stations surveillées, F5 stations coupées, F6 disposition (6 / 3x2 / 12 panneaux), F7 texte plus grand (Maj+F7 plus petit, 10 à 36 px en 11 paliers), F8 thème de couleurs (20 thèmes), F9 toujours au premier plan, F10 zone de notification, F11 plein écran, F12 réglages avancés. Ctrl+R affiche/masque le panneau de droite.
+- Lire un panneau : la couleur du cadre indique arrêté (gris foncé) / connexion (jaune) / réception (vert) / erreur (rouge), avec clignotement orange-rouge pendant qu'une station parle. Chaque panneau montre le nombre de stations, qui parle, les statistiques de liaison et la liste des présents. Cliquez sur le nom du salon pour en choisir un.
+- Actions sur la liste : clic gauche sur un indicatif pour l'ajouter/retirer des stations surveillées ; clic droit pour les stations coupées. « QRZ » et « Google » ouvrent des informations sur la station.
+- Entrer dans un salon : « Entrer dans ce salon » rejoint ce salon dans QSO One lui-même, en coupant le son du Dashboard pour éviter le double audio. Avec un réflecteur XLX affiché, « DASH BOARD WEB » ouvre son tableau de bord web.
+- Panneau de droite : WHERE THE ACTION IS (activité sur tous les réseaux) et LAST HEARD (émissions des 15 dernières minutes).
+- Journaux du bas : historique des émissions récentes à gauche, journal de communication et d'opérations à droite.
+
 ## Vérification des mises à jour
 
-Au démarrage et toutes les 24 heures, l'application se connecte à GitHub pour vérifier si une version plus récente est disponible. Si c'est le cas, une bande s'affiche en haut de la fenêtre ; un clic ouvre la page de la version sur GitHub.
+Au démarrage et toutes les 24 heures, l'application se connecte à GitHub pour vérifier si une version plus récente est disponible. Si c'est le cas, un avis s'affiche en bas de la fenêtre ; un clic ouvre la page de la version sur GitHub.
 
 Il n'y a pas de mise à jour automatique. Le téléchargement et le remplacement de l'application restent à votre initiative. La vérification est une simple requête HTTPS ; aucune information personnelle n'est envoyée.
 

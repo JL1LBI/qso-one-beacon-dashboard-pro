@@ -1,5 +1,7 @@
 # QSO One Beacon Dashboard PRO
 
+このREADME.mdは日本語と英語、フランス語で書かれています。 / This README.md is written in Japanese, English, and French. / Ce README.md est rédigé en japonais, en anglais et en français.
+
 Windows用のコンパニオンモニターです。QSO One本体ではありません。QSO Oneの横に置いて、Beaconの部屋の様子を見るための管制画面です。
 
 無印の QSO One Beacon Dashboard が「見る道具」なら、PROは「管制画面」です。
@@ -22,6 +24,8 @@ Windows用のコンパニオンモニターです。QSO One本体ではありま
 
 通常は、[Releases](https://github.com/JL1LBI/qso-one-beacon-dashboard-pro/releases) からEXEをダウンロードして実行してください。
 
+なお、EXEはPyInstallerのonefile形式で作成しているため、ウイルスバスターなどのウイルス対策ソフトに誤検知されることがあります。ソースコードはこのリポジトリで公開していますので、気になる方は中身を確認したうえで、ソースから実行してください。
+
 ソースから実行する場合は、Python 3 と以下のライブラリが必要です。
 
 ```
@@ -32,7 +36,7 @@ pip install livekit sounddevice numpy requests websockets uiautomation pystray P
 - `websockets` は、OTN表示に使います。無い場合も本体は動きますが、OTN表示は使えません。
 
 ```
-python qso1_beacon_dashboard_pro.py
+python QSO-One-Beacon-Dashboard-PRO.py
 ```
 
 ## 更新確認について
@@ -71,6 +75,8 @@ If the original Dashboard was a tool for looking, PRO is a control screen.
 
 Normally, download the EXE from [Releases](https://github.com/JL1LBI/qso-one-beacon-dashboard-pro/releases) and run it.
 
+Please note: the EXE is built with PyInstaller in onefile mode, so antivirus software (such as Virus Buster) may flag it as a false positive. The source code is published in this repository, so if this concerns you, please review it and run from source instead.
+
 To run from source, you need Python 3 and:
 
 ```
@@ -81,7 +87,7 @@ pip install livekit sounddevice numpy requests websockets uiautomation pystray P
 - `websockets` is used for the OTN display. Without it, the app still runs, but OTN display is unavailable.
 
 ```
-python qso1_beacon_dashboard_pro.py
+python QSO-One-Beacon-Dashboard-PRO.py
 ```
 
 ## Update check
@@ -93,5 +99,56 @@ There is no automatic update. Downloading and replacing the app is left to you. 
 ## Settings
 
 Settings are stored under the Windows application data folder (`%APPDATA%\qso1-beacon-pro-poc\config.json`). If settings from the original Dashboard exist, they are inherited.
+
+---
+
+# QSO One Beacon Dashboard PRO (Français)
+
+Un écran de contrôle compagnon pour Windows, destiné à QSO One Beacon. Ce n'est pas QSO One lui-même ; il se place à côté, comme un écran de surveillance et de contrôle des salons Beacon.
+
+Si le Dashboard original était un outil pour regarder, PRO est un écran de contrôle.
+
+## Fonctionnalités
+
+- Surveiller jusqu'à 12 salons Beacon en même temps (affichages 6 panneaux / 3x2 / 12 panneaux)
+- Voir qui parle, qui est présent dans chaque salon, l'état du microphone et la qualité de connexion
+- Notifications lorsqu'une station que vous souhaitez surveiller entre dans un salon
+- Entrer directement dans un salon de QSO One depuis le Dashboard (avec coupure du son liée pour éviter le double audio)
+- Télémétrie RTC (temps aller-retour, gigue, perte de paquets, débit de réception, etc.)
+- Latence des serveurs Beacon, ainsi que l'indice Kp, l'indice A et le flux solaire
+- Affichage de l'activité OTN (On The Net) et des réflecteurs XLX
+- 20 thèmes de couleurs (CRT, PC-98, MS-DOS, etc.)
+- Interface en japonais / anglais / français
+- Commandes par les touches F1 à F12, zone de notification, toujours au premier plan
+- Reprend vos réglages du Dashboard original (liste des stations surveillées, disposition des panneaux)
+
+## Installation
+
+En temps normal, téléchargez l'EXE depuis [Releases](https://github.com/JL1LBI/qso-one-beacon-dashboard-pro/releases) et lancez-le.
+
+À noter : l'EXE est construit avec PyInstaller en mode onefile, il peut donc être signalé à tort par certains antivirus (comme Virus Buster). Le code source est publié dans ce dépôt ; si cela vous préoccupe, examinez-le et lancez plutôt le programme depuis les sources.
+
+Pour lancer depuis les sources, il vous faut Python 3 et :
+
+```
+pip install livekit sounddevice numpy requests websockets uiautomation pystray Pillow
+```
+
+- `uiautomation` sert à piloter QSO One lui-même pour entrer dans un salon. Sans lui, l'application fonctionne toujours, mais l'intégration d'entrée dans les salons est indisponible.
+- `websockets` sert à l'affichage OTN. Sans lui, l'application fonctionne toujours, mais l'affichage OTN est indisponible.
+
+```
+python QSO-One-Beacon-Dashboard-PRO.py
+```
+
+## Vérification des mises à jour
+
+Au démarrage et toutes les 24 heures, l'application se connecte à GitHub pour vérifier si une version plus récente est disponible. Si c'est le cas, une bande s'affiche en haut de la fenêtre ; un clic ouvre la page de la version sur GitHub.
+
+Il n'y a pas de mise à jour automatique. Le téléchargement et le remplacement de l'application restent à votre initiative. La vérification est une simple requête HTTPS ; aucune information personnelle n'est envoyée.
+
+## Réglages
+
+Les réglages sont conservés dans le dossier de données d'application de Windows (`%APPDATA%\qso1-beacon-pro-poc\config.json`). Si des réglages du Dashboard original existent, ils sont repris.
 
 JL1LBi, 73&88

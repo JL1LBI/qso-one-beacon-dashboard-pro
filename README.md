@@ -58,7 +58,7 @@ python QSO-One-Beacon-Dashboard-PRO.py
 
 ## 設定
 
-設定はWindowsのアプリケーションデータフォルダ配下（`%APPDATA%\qso1-beacon-pro-poc\config.json`）に保存されます。無印Dashboardの設定ファイルがあれば、それを引き継いで読み込みます。
+設定はWindowsのアプリケーションデータフォルダ配下（`%APPDATA%\qso-one-beacon-dashboard-pro\config.json`）に保存されます。旧フォルダ（`qso1-beacon-pro-poc`）の設定があれば自動で引き継ぎます。無印Dashboardの設定ファイルがあれば、それも引き継いで読み込みます。
 
 ---
 
@@ -120,7 +120,7 @@ There is no automatic update. Downloading and replacing the app is left to you. 
 
 ## Settings
 
-Settings are stored under the Windows application data folder (`%APPDATA%\qso1-beacon-pro-poc\config.json`). If settings from the original Dashboard exist, they are inherited.
+Settings are stored under the Windows application data folder (`%APPDATA%\qso-one-beacon-dashboard-pro\config.json`). Settings from the old folder (`qso1-beacon-pro-poc`) are migrated automatically, and settings from the original Dashboard are also inherited if present.
 
 ---
 
@@ -182,6 +182,6 @@ Il n'y a pas de mise à jour automatique. Le téléchargement et le remplacement
 
 ## Réglages
 
-Les réglages sont conservés dans le dossier de données d'application de Windows (`%APPDATA%\qso1-beacon-pro-poc\config.json`). Si des réglages du Dashboard original existent, ils sont repris.
+Les réglages sont conservés dans le dossier de données d'application de Windows (`%APPDATA%\qso-one-beacon-dashboard-pro\config.json`). Les réglages de l'ancien dossier (`qso1-beacon-pro-poc`) sont repris automatiquement, ainsi que ceux du Dashboard original s'ils existent.
 
 JL1LBi, 73&88

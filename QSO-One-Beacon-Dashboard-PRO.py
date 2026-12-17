@@ -6,6 +6,7 @@ import math
 import os
 import queue
 import re
+import shutil
 import socket
 import sys
 import threading
@@ -1067,16 +1068,53 @@ def format_hms(sec: float) -> str:
     return f"{h:02d}:{m:02d}:{s2:02d}"
 
 
+CONFIG_DIR_NAME = "qso-one-beacon-dashboard-pro"
+LEGACY_PRO_CONFIG_DIR_NAME = "qso1-beacon-pro-poc"
+PREV_DASHBOARD_CONFIG_DIR_NAME = "qso1-beacon-dashboard"
+
+
+def _config_base_dir() -> str:
+    return os.getenv("APPDATA") or os.path.join(os.path.expanduser("~"), ".config")
+
+
 def get_config_path() -> str:
-    base = os.getenv("APPDATA") or os.path.join(os.path.expanduser("~"), ".config")
-    cfg_dir = os.path.join(base, "qso1-beacon-pro-poc")
+    cfg_dir = os.path.join(_config_base_dir(), CONFIG_DIR_NAME)
     os.makedirs(cfg_dir, exist_ok=True)
     return os.path.join(cfg_dir, "config.json")
 
 
+def _get_legacy_pro_config_path() -> str:
+    return os.path.join(
+        _config_base_dir(), LEGACY_PRO_CONFIG_DIR_NAME, "config.json"
+    )
+
+
 def _get_prev_config_path() -> str:
-    base = os.getenv("APPDATA") or os.path.join(os.path.expanduser("~"), ".config")
-    return os.path.join(base, "qso1-beacon-dashboard", "config.json")
+    return os.path.join(
+        _config_base_dir(), PREV_DASHBOARD_CONFIG_DIR_NAME, "config.json"
+    )
+
+
+def _resolve_config_load_path() -> Optional[str]:
+    """設定の読み込み元を決める。優先順位: 新PRO > 旧PRO(poc) > 無印。
+
+    新フォルダに設定が無く旧PROフォルダにあれば、新フォルダへ
+    コピーして引き継ぐ（旧フォルダは削除しない）。
+    """
+    path = get_config_path()
+    if os.path.exists(path):
+        return path
+    legacy_path = _get_legacy_pro_config_path()
+    if os.path.exists(legacy_path):
+        try:
+            shutil.copyfile(legacy_path, path)
+            return path
+        except Exception:
+            return legacy_path
+    prev_path = _get_prev_config_path()
+    if os.path.exists(prev_path):
+        return prev_path
+    return None
 
 
 def pick_default_font_px(screen_w: int) -> int:
@@ -1107,13 +1145,7 @@ def load_config(screen_w: int) -> dict:
             for s in DEFAULT_SLOTS
         ],
     }
-    path = get_config_path()
-    prev_path = _get_prev_config_path()
-    target = (
-        path
-        if os.path.exists(path)
-        else (prev_path if os.path.exists(prev_path) else None)
-    )
+    target = _resolve_config_load_path()
     if target:
         try:
             with open(target, "r", encoding="utf-8") as f:

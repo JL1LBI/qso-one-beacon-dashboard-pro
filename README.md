@@ -56,6 +56,8 @@ python QSO-One-Beacon-Dashboard-PRO.py
 
 自動更新はしません。ダウンロードと入れ替えは、利用者ご自身の判断で行ってください。送信されるのはバージョン確認のための通常のHTTPSリクエストのみで、個人情報は送信しません。
 
+なお、以前のバージョンでは、アップデート機能を有効化するフラグの立て忘れにより、アップデート機能が動作していませんでした。現在の配布版が、アップデート機能搭載の最初の正式版です。以前のバージョンをお使いの方は、Releasesから最新版をダウンロードして入れ替えてください。
+
 ## 設定
 
 設定はWindowsのアプリケーションデータフォルダ配下（`%APPDATA%\qso-one-beacon-dashboard-pro\config.json`）に保存されます。旧フォルダ（`qso1-beacon-pro-poc`）の設定があれば自動で引き継ぎます。無印Dashboardの設定ファイルがあれば、それも引き継いで読み込みます。
@@ -118,6 +120,8 @@ At startup and every 24 hours, the app connects to GitHub to check whether a new
 
 There is no automatic update. Downloading and replacing the app is left to you. The check is a plain HTTPS request; no personal information is sent.
 
+Note: in earlier versions, the update check did not work because the flag that enables it had not been set. The current release is the first official version with a working update check. If you are using an earlier version, please download the latest release from Releases and replace it manually.
+
 ## Settings
 
 Settings are stored under the Windows application data folder (`%APPDATA%\qso-one-beacon-dashboard-pro\config.json`). Settings from the old folder (`qso1-beacon-pro-poc`) are migrated automatically, and settings from the original Dashboard are also inherited if present.
@@ -179,6 +183,8 @@ Pour le détail, voir [MANUAL.md](MANUAL.md) (en japonais). L'essentiel :
 Au démarrage et toutes les 24 heures, l'application se connecte à GitHub pour vérifier si une version plus récente est disponible. Si c'est le cas, un avis s'affiche en bas de la fenêtre ; un clic ouvre la page de la version sur GitHub.
 
 Il n'y a pas de mise à jour automatique. Le téléchargement et le remplacement de l'application restent à votre initiative. La vérification est une simple requête HTTPS ; aucune information personnelle n'est envoyée.
+
+Remarque : dans les versions précédentes, la vérification des mises à jour ne fonctionnait pas, car l'option qui l'active n'avait pas été définie. La version actuelle est la première version officielle dotée d'une vérification des mises à jour fonctionnelle. Si vous utilisez une version précédente, téléchargez la dernière version depuis Releases et remplacez-la manuellement.
 
 ## Réglages
 

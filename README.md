@@ -24,20 +24,7 @@ Windows用のコンパニオンモニターです。QSO One本体ではありま
 
 通常は、[Releases](https://github.com/JL1LBI/qso-one-beacon-dashboard-pro/releases) からEXEをダウンロードして実行してください。
 
-なお、EXEはPyInstallerのonefile形式で作成しているため、ウイルスバスターなどのウイルス対策ソフトに誤検知されることがあります。ソースコードはこのリポジトリで公開していますので、気になる方は中身を確認したうえで、ソースから実行してください。
-
-ソースから実行する場合は、Python 3 と以下のライブラリが必要です。
-
-```
-pip install livekit sounddevice numpy requests websockets uiautomation pystray Pillow
-```
-
-- `uiautomation` は、DashboardからQSO One本体を操作して入室する機能に使います。無い場合も本体は動きますが、入室連携は使えません。
-- `websockets` は、OTN表示に使います。無い場合も本体は動きますが、OTN表示は使えません。
-
-```
-python QSO-One-Beacon-Dashboard-PRO.py
-```
+なお、EXEはPyInstallerのonefile形式で作成しているため、ウイルスバスターなどのウイルス対策ソフトに誤検知されることがあります。
 
 ## 操作ガイド
 
@@ -88,16 +75,7 @@ If the original Dashboard was a tool for looking, PRO is a control screen.
 
 Normally, download the EXE from [Releases](https://github.com/JL1LBI/qso-one-beacon-dashboard-pro/releases) and run it.
 
-Please note: the EXE is built with PyInstaller in onefile mode, so antivirus software (such as Virus Buster) may flag it as a false positive. The source code is published in this repository, so if this concerns you, please review it and run from source instead.
-
-To run from source, you need Python 3 and:
-
-```
-pip install livekit sounddevice numpy requests websockets uiautomation pystray Pillow
-```
-
-- `uiautomation` is used to operate QSO One itself for room entry. Without it, the app still runs, but room-entry integration is unavailable.
-- `websockets` is used for the OTN display. Without it, the app still runs, but OTN display is unavailable.
+Please note: the EXE is built with PyInstaller in onefile mode, so antivirus software (such as Virus Buster) may flag it as a false positive.
 
 ```
 python QSO-One-Beacon-Dashboard-PRO.py

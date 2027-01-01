@@ -130,20 +130,7 @@ Si le Dashboard original était un outil pour regarder, PRO est un écran de con
 
 En temps normal, téléchargez l'EXE depuis [Releases](https://github.com/JL1LBI/qso-one-beacon-dashboard-pro/releases) et lancez-le.
 
-À noter : l'EXE est construit avec PyInstaller en mode onefile, il peut donc être signalé à tort par certains antivirus (comme Virus Buster). Le code source est publié dans ce dépôt ; si cela vous préoccupe, examinez-le et lancez plutôt le programme depuis les sources.
-
-Pour lancer depuis les sources, il vous faut Python 3 et :
-
-```
-pip install livekit sounddevice numpy requests websockets uiautomation pystray Pillow
-```
-
-- `uiautomation` sert à piloter QSO One lui-même pour entrer dans un salon. Sans lui, l'application fonctionne toujours, mais l'intégration d'entrée dans les salons est indisponible.
-- `websockets` sert à l'affichage OTN. Sans lui, l'application fonctionne toujours, mais l'affichage OTN est indisponible.
-
-```
-python QSO-One-Beacon-Dashboard-PRO.py
-```
+À noter : l'EXE est construit avec PyInstaller en mode onefile, il peut donc être signalé à tort par certains antivirus (comme Virus Buster).
 
 ## Guide rapide
 
